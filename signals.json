@@ -1,0 +1,206 @@
+[
+  {
+    "SCADAID": "E12.131.CB",
+    "TenThietBi": "Máy cắt 131 - TBA 110kV E12",
+    "STATUS": 0,
+    "CapNhatLuc": "2026-12-03T11:06:29"
+  },
+  {
+    "SCADAID": "E12.112.CB",
+    "TenThietBi": "Máy cắt 112 (liên lạc) - TBA 110kV E12",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T11:06:24"
+  },
+  {
+    "SCADAID": "E12.471.CB",
+    "TenThietBi": "Máy cắt 471 - TBA 110kV E12",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E12.472.CB",
+    "TenThietBi": "Máy cắt 472 - TBA 110kV E12",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E12.473.CB",
+    "TenThietBi": "Máy cắt 473 - TBA 110kV E12",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E12.474.CB",
+    "TenThietBi": "Máy cắt 474 - TBA 110kV E12",
+    "STATUS": 0,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E12.431.CB",
+    "TenThietBi": "Máy cắt tổng 431 - TBA 110kV E12",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E13.131.CB",
+    "TenThietBi": "Máy cắt 131 - TBA 110kV E13",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E13.112.CB",
+    "TenThietBi": "Máy cắt 112 (liên lạc) - TBA 110kV E13",
+    "STATUS": 0,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E13.471.CB",
+    "TenThietBi": "Máy cắt 471 - TBA 110kV E13",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E13.472.CB",
+    "TenThietBi": "Máy cắt 472 - TBA 110kV E13",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E13.473.CB",
+    "TenThietBi": "Máy cắt 473 - TBA 110kV E13",
+    "STATUS": 0,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E13.474.CB",
+    "TenThietBi": "Máy cắt 474 - TBA 110kV E13",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E13.431.CB",
+    "TenThietBi": "Máy cắt tổng 431 - TBA 110kV E13",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E14.131.CB",
+    "TenThietBi": "Máy cắt 131 - TBA 110kV E14",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E14.112.CB",
+    "TenThietBi": "Máy cắt 112 (liên lạc) - TBA 110kV E14",
+    "STATUS": 0,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E14.471.CB",
+    "TenThietBi": "Máy cắt 471 - TBA 110kV E14",
+    "STATUS": 0,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E14.472.CB",
+    "TenThietBi": "Máy cắt 472 - TBA 110kV E14",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E14.473.CB",
+    "TenThietBi": "Máy cắt 473 - TBA 110kV E14",
+    "STATUS": 0,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E14.474.CB",
+    "TenThietBi": "Máy cắt 474 - TBA 110kV E14",
+    "STATUS": 0,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E14.431.CB",
+    "TenThietBi": "Máy cắt tổng 431 - TBA 110kV E14",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E15.131.CB",
+    "TenThietBi": "Máy cắt 131 - TBA 110kV E15",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E15.112.CB",
+    "TenThietBi": "Máy cắt 112 (liên lạc) - TBA 110kV E15",
+    "STATUS": 0,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E15.471.CB",
+    "TenThietBi": "Máy cắt 471 - TBA 110kV E15",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E15.472.CB",
+    "TenThietBi": "Máy cắt 472 - TBA 110kV E15",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E15.473.CB",
+    "TenThietBi": "Máy cắt 473 - TBA 110kV E15",
+    "STATUS": 0,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E15.474.CB",
+    "TenThietBi": "Máy cắt 474 - TBA 110kV E15",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "E15.431.CB",
+    "TenThietBi": "Máy cắt tổng 431 - TBA 110kV E15",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "REC.E12.471.01",
+    "TenThietBi": "Recloser sau XT E12.471",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "LBS.E12.471.01",
+    "TenThietBi": "Dao cắt có tải (LBS) mạch vòng XT E12.471",
+    "STATUS": 0,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "REC.E13.472.02",
+    "TenThietBi": "Recloser sau XT E13.472",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "LBS.E13.472.02",
+    "TenThietBi": "Dao cắt có tải (LBS) mạch vòng XT E13.472",
+    "STATUS": 0,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "REC.E14.473.03",
+    "TenThietBi": "Recloser sau XT E14.473",
+    "STATUS": 1,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  },
+  {
+    "SCADAID": "LBS.E14.473.03",
+    "TenThietBi": "Dao cắt có tải (LBS) mạch vòng XT E14.473",
+    "STATUS": 0,
+    "CapNhatLuc": "2026-12-03T08:00:00"
+  }
+]

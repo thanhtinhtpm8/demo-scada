@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giả lập tín hiệu SCADA</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --line:#e3e6ea; --text:#1d2330; --muted:#6b7280;
+          --on:#16a34a; --off:#9ca3af; --pri:#2563eb; --danger:#dc2626; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:14px 24px; background:#0f172a; color:#fff; display:flex; align-items:center; gap:16px; }
+  header h1 { margin:0; font-size:18px; font-weight:600; }
+  header .clock { margin-left:auto; color:#cbd5e1; font-variant-numeric:tabular-nums; }
+  main { max-width:1100px; margin:20px auto; padding:0 16px; }
+  .stats { display:flex; gap:12px; margin-bottom:14px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 16px; min-width:130px; }
+  .stat b { display:block; font-size:22px; font-variant-numeric:tabular-nums; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .toolbar { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  input, select { padding:7px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  input[type=search] { flex:1; min-width:220px; }
+  button { padding:7px 14px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; font:inherit; }
+  button.pri { background:var(--pri); border-color:var(--pri); color:#fff; }
+  button.danger { color:var(--danger); }
+  button.sm { padding:3px 10px; font-size:13px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { padding:8px 12px; border-bottom:1px solid var(--line); text-align:left; }
+  th { background:#f0f2f5; font-weight:600; font-size:13px; }
+  td.mono { font-family:Consolas,monospace; }
+  td.time { color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  tr.flash td { animation:flash 1.2s; }
+  @keyframes flash { from { background:#fef3c7; } to { background:transparent; } }
+  .sw { position:relative; display:inline-block; width:44px; height:24px; vertical-align:middle; }
+  .sw input { opacity:0; width:0; height:0; }
+  .sw span { position:absolute; inset:0; background:var(--off); border-radius:24px; transition:.15s; cursor:pointer; }
+  .sw span:before { content:""; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.15s; }
+  .sw input:checked + span { background:var(--on); }
+  .sw input:checked + span:before { transform:translateX(20px); }
+  .lbl { display:inline-block; min-width:62px; margin-left:8px; font-size:12px; font-weight:600; }
+  .lbl.on { color:var(--on); } .lbl.off { color:var(--muted); }
+  .actions { white-space:nowrap; text-align:right; }
+  dialog { border:none; border-radius:10px; padding:20px; width:420px; box-shadow:0 10px 40px rgba(0,0,0,.25); }
+  dialog h3 { margin:0 0 14px; }
+  dialog label { display:block; margin:10px 0 4px; font-size:13px; color:var(--muted); }
+  dialog input, dialog select { width:100%; }
+  dialog .btns { margin-top:18px; display:flex; justify-content:flex-end; gap:8px; }
+  .msg { color:var(--danger); font-size:13px; min-height:18px; margin-top:8px; }
+  details { margin-top:22px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 16px; }
+  details pre { background:#0f172a; color:#e2e8f0; padding:12px; border-radius:6px; overflow:auto; font-size:12.5px; }
+  .empty { text-align:center; color:var(--muted); padding:30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Giả lập tín hiệu SCADA</h1>
+  <span class="clock" id="clock"></span>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><b id="sTotal">0</b><span>Tổng tín hiệu</span></div>
+    <div class="stat"><b id="sOn" style="color:var(--on)">0</b><span>STATUS = 1 (Đóng)</span></div>
+    <div class="stat"><b id="sOff" style="color:var(--muted)">0</b><span>STATUS = 0 (Mở)</span></div>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Tìm theo SCADAID hoặc tên thiết bị...">
+    <select id="fStatus">
+      <option value="">Tất cả trạng thái</option>
+      <option value="1">STATUS = 1</option>
+      <option value="0">STATUS = 0</option>
+    </select>
+    <label style="display:flex;align-items:center;gap:6px;color:var(--muted)">
+      <input type="checkbox" id="auto" checked> Tự làm mới 3s
+    </label>
+    <button class="pri" id="btnAdd">+ Thêm tín hiệu</button>
+  </div>
+
+  <table>
+    <thead><tr>
+      <th style="width:60px">#</th><th>SCADAID</th><th>Tên thiết bị</th>
+      <th style="width:160px">STATUS</th><th style="width:150px">Cập nhật lúc</th><th style="width:140px"></th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+
+  <details>
+    <summary><b>API</b> — các endpoint cho hệ thống khác gọi</summary>
+<pre>
+GET    /api/signals                    Danh sách (lọc: ?q=E12&amp;status=1)
+GET    /api/signals/{SCADAID}          Một tín hiệu
+POST   /api/signals                    Thêm   {"SCADAID":"E12.475.CB","TenThietBi":"Máy cắt 475","STATUS":1}
+PUT    /api/signals/{SCADAID}          Sửa    {"TenThietBi":"...","STATUS":0}
+POST   /api/signals/{SCADAID}/toggle   Đảo trạng thái 0 &lt;-&gt; 1
+DELETE /api/signals/{SCADAID}          Xoá
+
+Ví dụ:  curl <span id="base"></span>/api/signals?status=0
+</pre>
+  </details>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="frm">
+    <h3 id="dlgTitle">Thêm tín hiệu</h3>
+    <label>SCADAID</label>
+    <input id="fId" required placeholder="VD: E12.475.CB">
+    <label>Tên thiết bị</label>
+    <input id="fName" required placeholder="VD: Máy cắt 475 - TBA 110kV E12">
+    <label>STATUS</label>
+    <select id="fSt"><option value="1">1 — Đóng</option><option value="0">0 — Mở</option></select>
+    <div class="msg" id="msg"></div>
+    <div class="btns">
+      <button type="button" id="btnCancel">Huỷ</button>
+      <button type="submit" class="pri">Lưu</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const enc = encodeURIComponent;
+let rows = [], editing = null, lastSnapshot = {};
+$('#base').textContent = location.origin;
+
+async function api(method, url, body) {
+  const r = await fetch(url, { method, headers: {'Content-Type':'application/json'},
+                               body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+async function load() {
+  const p = new URLSearchParams();
+  if ($('#q').value.trim()) p.set('q', $('#q').value.trim());
+  if ($('#fStatus').value) p.set('status', $('#fStatus').value);
+  const all = await api('GET', '/api/signals');           // cho thống kê
+  const j = p.toString() ? await api('GET', '/api/signals?' + p) : all;
+  $('#sTotal').textContent = all.count;
+  $('#sOn').textContent = all.data.filter(r => r.STATUS === 1).length;
+  $('#sOff').textContent = all.data.filter(r => r.STATUS === 0).length;
+  rows = j.data;
+  render();
+}
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function render() {
+  const tb = $('#tb');
+  if (!rows.length) { tb.innerHTML = '<tr><td colspan="6" class="empty">Không có tín hiệu</td></tr>'; return; }
+  const snap = {};
+  tb.innerHTML = rows.map((r, i) => {
+    snap[r.SCADAID] = r.CapNhatLuc;
+    const changed = lastSnapshot[r.SCADAID] && lastSnapshot[r.SCADAID] !== r.CapNhatLuc;
+    const on = r.STATUS === 1;
+    return `<tr class="${changed ? 'flash' : ''}">
+      <td>${i + 1}</td>
+      <td class="mono">${esc(r.SCADAID)}</td>
+      <td>${esc(r.TenThietBi)}</td>
+      <td><label class="sw"><input type="checkbox" data-t="${esc(r.SCADAID)}" ${on ? 'checked' : ''}><span></span></label>
+          <span class="lbl ${on ? 'on' : 'off'}">${r.STATUS} · ${on ? 'Đóng' : 'Mở'}</span></td>
+      <td class="time">${esc((r.CapNhatLuc || '').replace('T', ' '))}</td>
+      <td class="actions">
+        <button class="sm" data-e="${esc(r.SCADAID)}">Sửa</button>
+        <button class="sm danger" data-d="${esc(r.SCADAID)}">Xoá</button>
+      </td></tr>`;
+  }).join('');
+  lastSnapshot = snap;
+}
+
+$('#tb').addEventListener('change', async e => {
+  const id = e.target.dataset.t; if (!id) return;
+  try { await api('POST', `/api/signals/${enc(id)}/toggle`); } catch (x) { alert(x.message); }
+  load();
+});
+
+$('#tb').addEventListener('click', async e => {
+  const { e: eid, d: did } = e.target.dataset;
+  if (eid) openDlg(rows.find(r => r.SCADAID === eid));
+  if (did && confirm(`Xoá tín hiệu ${did}?`)) {
+    try { await api('DELETE', `/api/signals/${enc(did)}`); } catch (x) { alert(x.message); }
+    load();
+  }
+});
+
+function openDlg(r) {
+  editing = r ? r.SCADAID : null;
+  $('#dlgTitle').textContent = r ? 'Sửa tín hiệu' : 'Thêm tín hiệu';
+  $('#fId').value = r ? r.SCADAID : '';
+  $('#fName').value = r ? r.TenThietBi : '';
+  $('#fSt').value = r ? r.STATUS : 1;
+  $('#msg').textContent = '';
+  $('#dlg').showModal();
+}
+$('#btnAdd').onclick = () => openDlg(null);
+$('#btnCancel').onclick = () => $('#dlg').close();
+
+$('#frm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = { SCADAID: $('#fId').value.trim(), TenThietBi: $('#fName').value.trim(), STATUS: +$('#fSt').value };
+  try {
+    if (editing) await api('PUT', `/api/signals/${enc(editing)}`, body);
+    else await api('POST', '/api/signals', body);
+    $('#dlg').close(); load();
+  } catch (x) { $('#msg').textContent = x.message; }
+});
+
+let t; $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(load, 250); });
+$('#fStatus').onchange = load;
+
+setInterval(() => { $('#clock').textContent = new Date().toLocaleString('vi-VN'); }, 1000);
+setInterval(() => { if ($('#auto').checked && !$('#dlg').open) load().catch(() => {}); }, 3000);
+load().catch(x => alert('Không gọi được API: ' + x.message));
+</script>
+</body>
+</html>
